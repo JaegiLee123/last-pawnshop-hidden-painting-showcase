@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>덧칠된 유화 (hidden_painting) 개선 전후 비교 쇼케이스</title>
+<style>
+  :root { --bg:#0f1419; --card:#171f27; --line:#283542; --text:#edf2f7; --sub:#9fb0c2; --gold:#f0c05a; --teal:#2ea89a; --red:#e06c65; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+  .wrap { max-width:1120px; margin:0 auto; padding:28px 18px 64px; }
+  header { border-bottom:1px solid var(--line); padding-bottom:20px; margin-bottom:26px; }
+  h1 { margin:0 0 8px; font-size:26px; color:var(--gold); }
+  .lead { margin:0; color:var(--sub); font-size:15px; }
+  .play-box,.zoom-box,.pair-card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:24px; }
+  .play-top { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:14px; }
+  .btn-row { display:flex; flex-wrap:wrap; gap:8px; }
+  button { background:#22303c; color:var(--text); border:1px solid #35495c; border-radius:8px; padding:8px 13px; font-size:14px; cursor:pointer; font-weight:600; }
+  button.active { background:var(--teal); border-color:var(--teal); color:#081513; }
+  button.gold { background:var(--gold); border-color:var(--gold); color:#1d1404; }
+  .phones { display:grid; grid-template-columns:repeat(auto-fit,minmax(360px,1fr)); gap:18px; justify-items:center; }
+  .phone { width:390px; max-width:100%; background:#0a0d11; border:1px solid var(--line); border-radius:16px; overflow:hidden; }
+  .phone-bar { padding:10px 14px; font-size:14px; font-weight:700; display:flex; justify-content:space-between; border-bottom:1px solid var(--line); }
+  .phone-bar.before { color:var(--red); }
+  .phone-bar.after { color:#6ee7b7; }
+  iframe { width:100%; height:760px; border:0; display:block; background:#0f3a36; }
+  .zoom-box img { width:100%; border-radius:10px; display:block; margin-top:10px; }
+  .pair-head h3 { margin:0 0 6px; font-size:18px; color:var(--gold); }
+  .pair-head p { margin:0 0 14px; color:var(--sub); font-size:14px; }
+  .pair-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  figure { margin:0; position:relative; background:#0c1116; border:1px solid var(--line); border-radius:10px; overflow:hidden; }
+  figure img { width:100%; display:block; }
+  .badge { position:absolute; top:10px; left:10px; padding:4px 10px; border-radius:999px; font-size:12px; font-weight:800; }
+  .badge.before { background:rgba(224,108,101,0.92); color:#190808; }
+  .badge.after { background:rgba(110,231,183,0.94); color:#052017; }
+  @media (max-width:720px) { .pair-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>덧칠된 유화 (hidden_painting) 개선 전후 비교</h1>
+    <p class="lead">바로크 조각 금장 액자, 갈라진 덧칠 꽃 유화, 린넨 직조 위 임파스토 원작 초상화, UV 형광 투시 2종, 대나무 보존용 면봉 2종을 악어백 가죽 기준 640px 무손실 아트로 전면 교체하고 UV 투시 및 원작 공개 연출을 다듬었습니다.</p>
+  </header>
+  <section class="play-box">
+    <div class="play-top">
+      <div class="btn-row" id="rollBtns">
+        <button data-roll="hit" class="active">숨은 원작 (hit, 6배)</button>
+        <button data-roll="plain">평범한 꽃 그림 (plain, 1배)</button>
+      </div>
+      <div class="btn-row">
+        <button id="autoBtn">자동 플레이로 보기</button>
+        <button id="reloadBtn" class="gold">양쪽 다시 시작</button>
+      </div>
+    </div>
+    <div class="phones">
+      <div class="phone"><div class="phone-bar before"><span>BEFORE (기존 빌드)</span><span id="stB">대기</span></div><iframe id="frB" src="play_before.html#hidden_painting:hit:0"></iframe></div>
+      <div class="phone"><div class="phone-bar after"><span>AFTER (개선 빌드)</span><span id="stA">대기</span></div><iframe id="frA" src="play_after.html#hidden_painting:hit:0"></iframe></div>
+    </div>
+  </section>
+  <section class="zoom-box">
+    <h3 style="margin:0 0 6px;color:var(--gold);font-size:17px;">2배 확대 재질 비교 (기준 악어백 가죽 대비)</h3>
+    <p style="margin:0;color:var(--sub);font-size:14px;">왼쪽부터 기준 악어백 가죽, 바로크 조각 금장 액자, 린넨 임파스토 원작 초상, UV 형광 서명, 물감 묻은 보존용 면봉 솜결입니다.</p>
+    <img src="img/hp9_2x_check.webp" alt="2배 확대 재질 비교">
+  </section>
+  
+    <section class="pair-card">
+      <div class="pair-head">
+        <h3>덧칠된 꽃 유화와 바로크 금장 액자</h3>
+        <p>매끈하던 구 액자와 단조로운 갈색 꽃 그림을 2배 확대에서도 진주 비드, 조각 아칸서스 잎, 갈라진 유화 크랙과 거친 붓결이 살아 있는 640px 무손실 아트로 교체했습니다.</p>
+      </div>
+      <div class="pair-grid">
+        <figure><span class="badge before">BEFORE</span><img src="img/01_overpaint_frame_before.webp" alt="덧칠된 꽃 유화와 바로크 금장 액자 개선 전" loading="lazy"></figure>
+        <figure><span class="badge after">AFTER</span><img src="img/01_overpaint_frame_after.webp" alt="덧칠된 꽃 유화와 바로크 금장 액자 개선 후" loading="lazy"></figure>
+      </div>
+    </section>
+    <section class="pair-card">
+      <div class="pair-head">
+        <h3>UV 블랙라이트 투시와 숨은 서명 (hit)</h3>
+        <p>자외선 아래 꽃 덧칠이 어둡게 가라앉고 밑그림의 양산 쓴 여인 윤곽과 우측 하단 황금빛 필기 서명이 또렷하게 형광 발광하도록 개선했습니다.</p>
+      </div>
+      <div class="pair-grid">
+        <figure><span class="badge before">BEFORE</span><img src="img/02_uv_hidden_sig_before.webp" alt="UV 블랙라이트 투시와 숨은 서명 (hit) 개선 전" loading="lazy"></figure>
+        <figure><span class="badge after">AFTER</span><img src="img/02_uv_hidden_sig_after.webp" alt="UV 블랙라이트 투시와 숨은 서명 (hit) 개선 후" loading="lazy"></figure>
+      </div>
+    </section>
+    <section class="pair-card">
+      <div class="pair-head">
+        <h3>UV 균일 바니시 형광 반응 (plain)</h3>
+        <p>평범한 꽃 그림 결과에서는 UV 아래 고른 연노랑 노화 바니시 형광만 은은하게 퍼져 진품 원작과 차이를 빛만으로 바로 읽을 수 있게 했습니다.</p>
+      </div>
+      <div class="pair-grid">
+        <figure><span class="badge before">BEFORE</span><img src="img/03_uv_plain_varnish_before.webp" alt="UV 균일 바니시 형광 반응 (plain) 개선 전" loading="lazy"></figure>
+        <figure><span class="badge after">AFTER</span><img src="img/03_uv_plain_varnish_after.webp" alt="UV 균일 바니시 형광 반응 (plain) 개선 후" loading="lazy"></figure>
+      </div>
+    </section>
+    <section class="pair-card">
+      <div class="pair-head">
+        <h3>보존용 대나무 면봉과 덧칠 닦기 ASMR (hit)</h3>
+        <p>단순하던 구 면봉을 대나무 결, 면실 감김, 푹신한 솜결이 살아 있는 보존용 면봉(x_hp9_swab)과 갈색 물감이 배어드는 상태(x_hp9_swabd)로 교체해 닦아 낼수록 원작이 드러나는 촉감을 강화했습니다.</p>
+      </div>
+      <div class="pair-grid">
+        <figure><span class="badge before">BEFORE</span><img src="img/04_swab_conservation_before.webp" alt="보존용 대나무 면봉과 덧칠 닦기 ASMR (hit) 개선 전" loading="lazy"></figure>
+        <figure><span class="badge after">AFTER</span><img src="img/04_swab_conservation_after.webp" alt="보존용 대나무 면봉과 덧칠 닦기 ASMR (hit) 개선 후" loading="lazy"></figure>
+      </div>
+    </section>
+    <section class="pair-card">
+      <div class="pair-head">
+        <h3>숨은 원작 공개와 서명 피날레 (hit)</h3>
+        <p>덧칠을 모두 걷어 낸 순간 직조 린넨 캔버스와 두터운 임파스토 붓결의 원작 초상화가 1.12배 확대, 바니시 광택 스윕, 황금빛 방사광과 함께 드러나게 다듬었습니다.</p>
+      </div>
+      <div class="pair-grid">
+        <figure><span class="badge before">BEFORE</span><img src="img/05_masterwork_reveal_before.webp" alt="숨은 원작 공개와 서명 피날레 (hit) 개선 전" loading="lazy"></figure>
+        <figure><span class="badge after">AFTER</span><img src="img/05_masterwork_reveal_after.webp" alt="숨은 원작 공개와 서명 피날레 (hit) 개선 후" loading="lazy"></figure>
+      </div>
+    </section>
+</div>
+<script>
+(() => {
+  let roll = 'hit', auto = false;
+  const frB = document.getElementById('frB'), frA = document.getElementById('frA');
+  const stB = document.getElementById('stB'), stA = document.getElementById('stA');
+  function launch() {
+    stB.textContent = roll + (auto ? ' (자동)' : ' (직접)');
+    stA.textContent = roll + (auto ? ' (자동)' : ' (직접)');
+    frB.contentWindow.postMessage({ hq: 'hidden_painting', roll, auto }, '*');
+    frA.contentWindow.postMessage({ hq: 'hidden_painting', roll, auto }, '*');
+  }
+  document.querySelectorAll('#rollBtns button').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('#rollBtns button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active'); roll = btn.dataset.roll; launch();
+  }));
+  const autoBtn = document.getElementById('autoBtn');
+  autoBtn.addEventListener('click', () => { auto = !auto; autoBtn.classList.toggle('active', auto); autoBtn.textContent = auto ? '직접 조작으로 전환' : '자동 플레이로 보기'; launch(); });
+  document.getElementById('reloadBtn').addEventListener('click', () => {
+    frB.src = 'play_before.html#hidden_painting:' + roll + ':' + (auto ? '1' : '0') + '&t=' + Date.now();
+    frA.src = 'play_after.html#hidden_painting:' + roll + ':' + (auto ? '1' : '0') + '&t=' + Date.now();
+  });
+})();
+</script>
+</body>
+</html>
